@@ -2,21 +2,16 @@ class Solution {
 public:
     bool repeatedSubstringPattern(string s) {
         int n = s.size();
-        for(int len = 1; len<=n/2; len++) {
-            if(n % len != 0) {
-                continue;
-            }
-            bool ok = true;
-            string pattern = s.substr(0, len);
-            for(int i = len; i<n; i+=len) {
-                if(s.substr(i, len) != pattern) {
-                    ok = false;
-                    break;
-
+        for(int len=1; len<=n/2; len++) {
+            if(n % len == 0) {
+                string sub = s.substr(0, len);
+                string ans = "";
+                for(int i=0; i<n/len; i++) {
+                    ans += sub;
                 }
-            }
-            if(ok) {
-                return true;
+                if(ans == s) {
+                    return true;
+                }
             }
         }
         return false;
